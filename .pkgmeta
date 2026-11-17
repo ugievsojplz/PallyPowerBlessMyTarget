@@ -9,4 +9,4 @@ ignore:
   - art
 
 required-dependencies:
-  - pallypower
+  - pallypower-forever
