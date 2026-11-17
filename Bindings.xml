@@ -1,4 +1,4 @@
 <Bindings>
 	<!-- Clicks the hidden secure button in Core.lua, which casts the PallyPower-assigned blessing. -->
-	<Binding name="CLICK BlessMyTargetButton:LeftButton" header="BLESSMYTARGET" category="ADDONS"/>
+	<Binding name="CLICK PallyPowerBlessMyTargetButton:LeftButton" header="PALLYPOWERBLESSMYTARGET" category="ADDONS"/>
 </Bindings>

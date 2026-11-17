@@ -1,6 +1,6 @@
--- Bless My Target: one key (or macro) that casts the blessing PallyPower assigns you for a player's class (or that
--- player's own override) on whoever you're pointing at. PallyPower's buttons pick a class or a person from its
--- window, and its Auto Buff key works through the whole group; neither follows your target.
+-- PallyPower Bless My Target: one key (or macro) that casts the blessing PallyPower assigns you for a player's class
+-- (or that player's own override) on whoever you're pointing at. PallyPower's buttons pick a class or a person from
+-- its window, and its Auto Buff key works through the whole group; neither follows your target.
 --
 -- Who gets it, first match wins (the same order as Bartender4's smart targeting):
 --   1. your mouseover, if it's a friendly player (option "mouseover", on by default), unit frames included;
@@ -21,7 +21,7 @@
 -- Blizzard's Forever UI source (github.com/Gethe/wow-ui-source, "forever" branch):
 --   Blizzard_FrameXML/SecureTemplates.lua: type "spell" calls CastSpellByName(spell, unit). A secure button acts on
 --     key down or key up; the "useOnKeyDown" attribute overrides the ActionButtonUseKeyDown CVar. We set it false so
---     a plain "/click BlessMyTargetButton" macro works too.
+--     a plain "/click PallyPowerBlessMyTargetButton" macro works too.
 --
 -- Attributes on a secure button can't change in combat. So the unit and blessing are chosen out of combat (on
 -- target, target's-target and mouseover changes, and again just before each click). In combat the button keeps
@@ -29,15 +29,15 @@
 
 local ADDON = ...
 
-local BUTTON = "BlessMyTargetButton"
-local PREFIX = "|cfff5d36bBless My Target:|r"
+local BUTTON = "PallyPowerBlessMyTargetButton"
+local PREFIX = "|cfff5d36bPallyPower Bless My Target:|r"
 local DEFAULTS = { mouseover = true, tot = true }
 
 local db, button, eventFrame, category
 
 local function Print(...) print(PREFIX, ...) end
 
-BINDING_HEADER_BLESSMYTARGET = "Bless My Target"
+BINDING_HEADER_PALLYPOWERBLESSMYTARGET = "PallyPower Bless My Target"
 _G["BINDING_NAME_CLICK " .. BUTTON .. ":LeftButton"] = "Bless my target (PallyPower assignment)"
 
 -------------------------------------------------------------------------------
@@ -163,10 +163,10 @@ local EVENTS = {
 -- Settings page and slash command
 -------------------------------------------------------------------------------
 
-local function Var(key) return "BLESSMYTARGET_" .. key:upper() end
+local function Var(key) return "PALLYPOWERBLESSMYTARGET_" .. key:upper() end
 
 local function BuildSettings()
-	category = Settings.RegisterVerticalLayoutCategory("Bless My Target")
+	category = Settings.RegisterVerticalLayoutCategory("PallyPower Bless My Target")
 	local function Checkbox(key, name, tooltip)
 		local s = Settings.RegisterAddOnSetting(category, Var(key), key, db, Settings.VarType.Boolean, name, DEFAULTS[key])
 		s:SetValueChangedCallback(Refresh)
@@ -188,9 +188,9 @@ end
 local HELP = "/bmt check | mouseover on|off | tot on|off. Bind a key in Options > Keybindings > AddOns, "
 	.. "or use a macro: /click " .. BUTTON
 
-SLASH_BLESSMYTARGET1 = "/bmt"
-SLASH_BLESSMYTARGET2 = "/blessmytarget"
-SlashCmdList.BLESSMYTARGET = function(msg)
+SLASH_PALLYPOWERBLESSMYTARGET1 = "/bmt"
+SLASH_PALLYPOWERBLESSMYTARGET2 = "/ppbmt"
+SlashCmdList.PALLYPOWERBLESSMYTARGET = function(msg)
 	if not db then
 		Print("still loading.")
 		return
@@ -218,8 +218,8 @@ end
 -------------------------------------------------------------------------------
 
 EventUtil.ContinueOnAddOnLoaded(ADDON, function()
-	BlessMyTargetDB = BlessMyTargetDB or {}
-	db = BlessMyTargetDB
+	PallyPowerBlessMyTargetDB = PallyPowerBlessMyTargetDB or {}
+	db = PallyPowerBlessMyTargetDB
 	for k, v in pairs(DEFAULTS) do
 		if db[k] == nil then db[k] = v end
 	end

@@ -1,4 +1,4 @@
-# Bless My Target
+# PallyPower Bless My Target
 
 A small companion to [PallyPower](https://www.curseforge.com/wow/addons/pally-power) for paladins. Press one key and it casts the blessing PallyPower assigns **you** for that player's class, on the player you're pointing at.
 
@@ -18,12 +18,12 @@ Each step after the target can be turned off. The blessing is the one PallyPower
 
 1. Install it next to PallyPower.
 2. **Options › Keybindings › AddOns › Bless my target (PallyPower assignment)**: pick a key.
-   Or make a macro: `/click BlessMyTargetButton`.
+   Or make a macro: `/click PallyPowerBlessMyTargetButton`.
 3. Set up your assignments in PallyPower as usual.
 
 ## Settings
 
-**Options › AddOns › Bless My Target**, or `/bmt`.
+**Options › AddOns › PallyPower Bless My Target**, or `/bmt` (also `/ppbmt`).
 
 | Command | Does |
 |---|---|

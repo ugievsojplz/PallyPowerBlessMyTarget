@@ -1,4 +1,4 @@
-package-as: BlessMyTarget
+package-as: PallyPowerBlessMyTarget
 
 manual-changelog:
   filename: CHANGELOG.md
