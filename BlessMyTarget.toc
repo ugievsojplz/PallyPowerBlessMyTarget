@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Bless My Target
+## Notes: One key that casts the blessing PallyPower assigns you for a player's class, on your mouseover, target or target's target. Settings in Options > AddOns > Bless My Target, or /bmt.
+## Version: @project-version@
+## Dependencies: PallyPower
+## X-License: MIT
+## SavedVariables: BlessMyTargetDB
+
+Core.lua

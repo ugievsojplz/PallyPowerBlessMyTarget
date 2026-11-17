@@ -1,0 +1,12 @@
+package-as: BlessMyTarget
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - art
+
+required-dependencies:
+  - pallypower
