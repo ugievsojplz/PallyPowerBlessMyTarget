@@ -2,6 +2,8 @@
 
 A small companion to [PallyPower](https://www.curseforge.com/wow/addons/pally-power) for paladins. Press one key and it casts the blessing PallyPower assigns **you** for that player's class, on the player you're pointing at.
 
+**Download:** [PallyPower Bless My Target on CurseForge](https://www.curseforge.com/wow/addons/pallypower-bless-my-target). Bugs and ideas: [GitHub issues](https://github.com/ugievsojplz/PallyPowerBlessMyTarget/issues).
+
 PallyPower's own buttons bless a class or a person you pick from its window, and its Auto Buff key works through the whole group. Neither follows your target. This one does: re-bless the warrior who just died, or buff the mage who walked in late, without opening anything.
 
 ## Who gets the blessing
